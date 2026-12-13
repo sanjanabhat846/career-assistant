@@ -1,0 +1,31 @@
+{
+  "firestore": {
+    "rules": "firebase/firestore.rules"
+  },
+  "storage": {
+    "rules": "firebase/storage.rules"
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "career-assistant-3f127",
+          "appId": "1:209032603063:android:4d25fb130ec363bf3c7432",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "career-assistant-3f127",
+          "configurations": {
+            "android": "1:209032603063:android:4d25fb130ec363bf3c7432",
+            "ios": "1:209032603063:ios:fccf036f026f04253c7432",
+            "macos": "1:209032603063:ios:fccf036f026f04253c7432",
+            "web": "1:209032603063:web:13f49dbd3375cedc3c7432",
+            "windows": "1:209032603063:web:75a3401ba912e2103c7432"
+          }
+        }
+      }
+    }
+  }
+}

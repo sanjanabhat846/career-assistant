@@ -31,7 +31,34 @@ migrate_working_dir/
 .flutter-plugins-dependencies
 .pub-cache/
 .pub/
-/build/
+build/
+android/build/
+
+# Python / FastAPI backend & test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Secrets, backend env files & Firebase Admin service-account private keys (never commit)
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+*firebase-adminsdk*.json
+*service-account*.json
+serviceAccount*.json
+*.p12
+*.pem
+android/key.properties
+**/*.keystore
+**/*.jks
+
+# Note: Client Firebase configs (lib/firebase_options.dart, android/app/google-services.json)
+# contain public app identifiers (protected by Firebase Security Rules) and are intentionally
+# kept tracked so Flutter builds/deployments compile out of the box.
 
 # Symbolication related
 app.*.symbols

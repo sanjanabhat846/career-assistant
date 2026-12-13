@@ -12,15 +12,18 @@ dependencies:
     sdk: flutter
 
   # 📂 File + PDF
-  file_picker: 6.1.1
+  file_picker: ^8.3.7
   syncfusion_flutter_pdf: 24.2.9
 
   # 🔥 Firebase (LOCKED stable combo for web)
   firebase_core: 2.15.1
   firebase_auth: 4.9.0
+  cloud_firestore: 4.9.1
+  firebase_storage: 11.2.6
 
   # 🌐 Networking
   http: 1.1.0
+  web: ^1.1.1
 
   # 🧠 State
   provider: 6.1.2

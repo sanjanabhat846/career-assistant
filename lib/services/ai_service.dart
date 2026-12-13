@@ -1,43 +1,81 @@
 import '../data/company_data.dart';
+import '../models/parsed_resume.dart';
+import '../models/resume_analysis.dart';
 
+/// Local skill extraction and company match scoring service.
 class AIService {
-  static Future<String> analyzeWithCompanies(String text) async {
-    List<String> skills = [
-      "python",
-      "java",
-      "flutter",
-      "node",
-      "mongodb",
-      "sql",
-      "html",
-      "css",
-      "react",
-      "api"
-    ];
+  static const List<String> knownSkills = [
+    'python',
+    'java',
+    'flutter',
+    'node',
+    'mongodb',
+    'sql',
+    'html',
+    'css',
+    'react',
+    'api',
+  ];
 
-    String lower = text.toLowerCase();
+  /// Extracts skills and computes per-company match percentages.
+  ///
+  /// When [parsedResume] is provided, user-edited skills and sections are
+  /// combined with [text] so corrections immediately update match results.
+  static Future<ResumeAnalysisResult> analyzeDetailed(
+    String text, {
+    String fileName = 'Resume.pdf',
+    ParsedResumeData? parsedResume,
+  }) async {
+    final effectiveText =
+        parsedResume != null ? parsedResume.toCombinedAnalysisText() : text;
+    final lower = effectiveText.toLowerCase();
+    final found = <String>[];
+    final missing = <String>[];
 
-    List<String> found = [];
-
-    for (var skill in skills) {
+    for (final skill in knownSkills) {
       if (lower.contains(skill)) {
         found.add(skill);
+      } else {
+        missing.add(skill);
       }
     }
 
-    String result = "Skills: ${found.join(", ")}\n\n";
+    final matches = <CompanyMatch>[];
+    for (final company in CompanyData.companies) {
+      final name = company['name'] as String;
+      final req = List<String>.from(company['skills'] as List);
+      final matched = req.where((s) => found.contains(s)).toList();
+      final missingReq = req.where((s) => !found.contains(s)).toList();
+      final percentage =
+          req.isEmpty ? 0 : (matched.length / req.length * 100).toInt();
 
-    result += "Company Matches:\n";
-
-    for (var company in CompanyData.companies) {
-      List req = company["skills"];
-
-      int match = req.where((s) => found.contains(s)).length;
-
-      result +=
-          "${company["name"]} → ${(match / req.length * 100).toInt()}%\n";
+      matches.add(
+        CompanyMatch(
+          companyName: name,
+          requiredSkills: req,
+          matchedSkills: matched,
+          missingSkills: missingReq,
+          matchPercentage: percentage,
+        ),
+      );
     }
 
-    return result;
+    matches.sort((a, b) => b.matchPercentage.compareTo(a.matchPercentage));
+
+    return ResumeAnalysisResult(
+      fileName: fileName,
+      extractedText: text,
+      matchedSkills: found,
+      missingSkills: missing,
+      companyMatches: matches,
+      analyzedAt: DateTime.now(),
+      parsedResume: parsedResume,
+    );
+  }
+
+  /// Preserved text summary API for resume analysis.
+  static Future<String> analyzeWithCompanies(String text) async {
+    final detailed = await analyzeDetailed(text);
+    return detailed.toFormattedSummary();
   }
 }

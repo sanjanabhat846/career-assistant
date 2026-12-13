@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "209032603063",
+    "project_id": "career-assistant-3f127",
+    "storage_bucket": "career-assistant-3f127.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:209032603063:android:4d25fb130ec363bf3c7432",
+        "android_client_info": {
+          "package_name": "com.example.career_assistant"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCPlMNj_gVuvJsJkzOru6KQXAJEfDcVPfs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
